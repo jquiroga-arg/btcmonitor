@@ -1,0 +1,14 @@
+services:
+  btc-monitor:
+    build: .
+    container_name: btc-monitor
+    env_file: .env
+    restart: unless-stopped
+    stop_grace_period: 20s
+    volumes:
+      - ./logs:/app/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"

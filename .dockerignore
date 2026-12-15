@@ -1,0 +1,11 @@
+.env
+logs/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+tests/
+.claude/
+.git/
+dist/
+build-image.ps1

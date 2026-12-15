@@ -1,0 +1,14 @@
+services:
+  btc-monitor:
+    image: btc-monitor:latest
+    pull_policy: never          # imagen local: no intentar bajarla de Docker Hub
+    container_name: btc-monitor
+    restart: unless-stopped
+    stop_grace_period: 20s
+    volumes:
+      - ./logs:/app/logs
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
